@@ -444,7 +444,7 @@ export const EN: Record<string, string> = {
   'Tạo hóa đơn, thu sau': 'Create invoice, collect later',
   'Tạo hóa đơn': 'Create invoice',
   'Bật âm thanh': 'Enable sound',
-  'Đang pha': 'Making',
+  'Đang chuẩn bị': 'Preparing',
   'Mời nhận đồ': 'Ready for pickup',
   'Đã lưu nháp {code}': 'Saved draft {code}',
   'Khách ngồi bàn → Sơ đồ bàn': 'Dine-in → Table map',

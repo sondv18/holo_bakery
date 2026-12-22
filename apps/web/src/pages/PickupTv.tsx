@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Màn gọi số nhận đồ (mở trên TV / màn hình phụ, toàn màn hình): cột Đang pha và cột Mời nhận.
+// Màn gọi số nhận đồ (mở trên TV / màn hình phụ, toàn màn hình): cột Đang chuẩn bị và cột Mời nhận.
 // Số mới vào cột Mời nhận thì nhấp nháy và kêu "ding" (trình duyệt cần một lần bấm để bật âm thanh).
 import { useEffect, useRef, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
@@ -76,7 +76,7 @@ export default function PickupTv() {
       </header>
       <div className="grid min-h-0 flex-1 grid-cols-[2fr_3fr] gap-6 px-8 pb-8">
         <section className="flex min-h-0 flex-col rounded-2xl bg-white/5 p-6">
-          <h2 className="mb-4 text-3xl font-bold text-amber-400">{t('Đang pha')}</h2>
+          <h2 className="mb-4 text-3xl font-bold text-amber-400">{t('Đang chuẩn bị')}</h2>
           <div className="flex flex-wrap content-start gap-4 overflow-hidden p-3">
             {(d?.making ?? []).map((m) => (
               <span key={m.code} className="min-w-24 rounded-xl bg-white/10 px-4 py-2 text-center text-5xl font-bold tabular-nums text-white/80">

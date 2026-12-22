@@ -255,7 +255,7 @@ export const OrderNoteInput = z.object({ note: str(300).default(''), customerNam
 export type OrderStatus = 'draft' | 'placed' | 'done' | 'handed' | 'cancelled';
 export type PayStatus = 'unpaid' | 'partial' | 'paid' | 'refunded';
 export type OrderItemStatus = 'held' | 'queued' | 'making' | 'ready' | 'served' | 'void';
-export const ORDER_STATUS_LABELS: Record<OrderStatus, string> = { draft: 'Nháp', placed: 'Đang pha', done: 'Chờ giao', handed: 'Đã giao', cancelled: 'Đã hủy' };
+export const ORDER_STATUS_LABELS: Record<OrderStatus, string> = { draft: 'Nháp', placed: 'Đang chuẩn bị', done: 'Chờ giao', handed: 'Đã giao', cancelled: 'Đã hủy' };
 export const PAY_STATUS_LABELS: Record<PayStatus, string> = { unpaid: 'Chưa trả', partial: 'Trả một phần', paid: 'Đã trả', refunded: 'Đã hoàn tiền' };
 
 export interface SelectedOptionDto {

@@ -29,7 +29,7 @@ const PAY_COLOR: Record<PayStatus, string> = { unpaid: 'amber', partial: 'violet
 export const ITEM_STATUS: Record<OrderItemStatus, { label: string; color: string }> = {
   held: { label: 'Chưa gửi', color: 'slate' },
   queued: { label: 'Chờ pha', color: 'slate' },
-  making: { label: 'Đang pha', color: 'amber' },
+  making: { label: 'Đang chuẩn bị', color: 'amber' },
   ready: { label: 'Chờ giao', color: 'blue' },
   served: { label: 'Đã giao', color: 'emerald' },
   void: { label: 'Đã hủy', color: 'red' },

@@ -47,7 +47,7 @@ function LotList() {
       }
     >
       <div className="overflow-x-auto" data-tour="lot-list">
-        <table className="w-full text-sm [&_td]:px-2 [&_th]:px-2 [&_td:first-child]:pl-0 [&_th:first-child]:pl-0 [&_td:last-child]:pr-0 [&_th:last-child]:pr-0">
+        <table className="w-full min-w-[640px] whitespace-nowrap text-sm [&_td]:px-2 [&_th]:px-2 [&_td:first-child]:pl-0 [&_th:first-child]:pl-0 [&_td:last-child]:pr-0 [&_th:last-child]:pr-0">
           <thead className="text-left text-slate-500">
             <tr>
               <th className="py-1">{t('Lô')}</th>
@@ -229,7 +229,7 @@ function EndOfDay() {
         <Loading />
       ) : (
         <div className="overflow-x-auto" data-tour="lot-eod">
-          <table className="w-full text-sm [&_td]:px-2 [&_th]:px-2 [&_td:first-child]:pl-0 [&_th:first-child]:pl-0 [&_td:last-child]:pr-0 [&_th:last-child]:pr-0">
+          <table className="w-full min-w-[640px] whitespace-nowrap text-sm [&_td]:px-2 [&_th]:px-2 [&_td:first-child]:pl-0 [&_th:first-child]:pl-0 [&_td:last-child]:pr-0 [&_th:last-child]:pr-0">
             <thead className="text-left text-slate-500">
               <tr>
                 <th className="py-1">{t('Bánh')}</th>
