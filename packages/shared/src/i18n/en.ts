@@ -1038,4 +1038,14 @@ export const EN: Record<string, string> = {
   // Bổ sung
   'Còn {n}': '{n} left',
   'Hết bánh bán sẵn': 'Sold out',
+  // Sao lưu: Excel đơn hàng hằng ngày
+  'Đã bật xuất Excel đơn hàng hằng ngày': 'Daily order Excel export turned on',
+  'Đã tắt xuất Excel đơn hàng hằng ngày': 'Daily order Excel export turned off',
+  'Excel đơn hàng hằng ngày': 'Daily order Excel',
+  'Xuất Excel danh sách đơn hàng mỗi ngày': 'Export the order list to Excel every day',
+  'Sau mỗi ngày bán, tự lưu file Excel các hóa đơn, món, đơn đặt bánh và tiền đặt bánh của ngày đó cạnh bản sao lưu. Giữ {n} bản gần nhất. Mở được bằng Excel hoặc Google Sheets mà không cần phần mềm.': "After each business day, an Excel file of that day's invoices, items, cake orders and cake payments is saved next to the backups. The latest {n} files are kept. It opens in Excel or Google Sheets without this software.",
+  'Chưa có file nào. File của một ngày được tạo sau khi ngày đó kết thúc (ngày không có đơn thì không tạo file).': "No files yet. A day's file is created after that day ends (no file is created for a day without orders).",
+  'Tải về': 'Download',
+  'Tên file không hợp lệ': 'Invalid file name',
+  'File không tồn tại': 'File does not exist',
 };
