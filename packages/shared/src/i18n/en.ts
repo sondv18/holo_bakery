@@ -1014,7 +1014,7 @@ export const EN: Record<string, string> = {
   '{name}: bánh đang làm, không bỏ khỏi đơn được': '{name}: in production, cannot be removed from the order',
   '{name}: bánh đã bắt đầu làm, chỉ đổi được chữ / mẫu trước công đoạn trang trí; dùng Làm lại': '{name}: production has started; only the inscription / design can change before decorating; use Remake',
   '{name}: đã tới công đoạn trang trí, không đổi mẫu được; dùng Làm lại': '{name}: already at decorating, the design cannot change; use Remake',
-  'Bánh {label} chỉ còn {n} chưa hết hạn': 'Only {n} unexpired {label} left',
+  '{label} chỉ còn {n} cái chưa hết hạn': 'Only {n} unexpired {label} left',
   'Chỉ còn phải thu {v}': 'Only {v} is still due',
   'Chỉ hoàn được tối đa {v}': 'At most {v} can be refunded',
   'Còn phải thu {v}': 'Still due {v}',

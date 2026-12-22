@@ -163,7 +163,7 @@ export function syncOrderStock(ctx: AppContext, orderId: string, actorId: string
       const avail = lots.reduce((n, l) => n + l.qty_left, 0);
       if (avail < diff) {
         const label = it.variant_name ? `${it.name} (${it.variant_name})` : it.name;
-        throw conflict('OUT_OF_STOCK', `Bánh ${label} chỉ còn ${avail} chưa hết hạn`);
+        throw conflict('OUT_OF_STOCK', `${label} chỉ còn ${avail} cái chưa hết hạn`);
       }
       for (const l of lots) {
         if (diff <= 0) break;
