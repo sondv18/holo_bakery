@@ -171,6 +171,20 @@ const en: Record<string, string> = {
   'Tiệm bánh': 'Bakery',
   'Doanh thu và lãi gộp đơn đặt đã giao, lãi bánh bán sẵn theo giá vốn từng lô, hao hụt, sản lượng theo bánh và danh sách đơn trễ. Tab Bán tại quầy cho doanh thu theo phương thức, ngày, giờ.': 'Revenue and gross margin of delivered cake orders, margin of ready-made items at each lot\'s cost, waste, output by item and the list of late orders. The Counter sales tab shows revenue by method, day and hour.',
   'Xuất Excel': 'Export to Excel',
+  'Lịch sử đơn': 'Order history',
+  'Tra lại đơn bán tại quầy theo ngày, hình thức, trạng thái, thanh toán; mở đơn để thu tiếp, hủy, in lại; xuất Excel.':
+    'Look up counter sales by date, service mode, status and payment; open an order to collect the rest, cancel or reprint; export to Excel.',
+  'Lọc đơn bán': 'Filter sales',
+  'Mặc định là đơn hôm nay. Đổi khoảng ngày, lọc tại quầy hay mang về, đơn đã hủy, đơn chưa thu đủ, hoặc gõ mã đơn, ghi chú để tìm.':
+    "Today's orders are shown by default. Change the date range, filter by counter or takeaway, cancelled orders, orders not fully paid, or type an order code or note to search.",
+  'Danh sách đơn': 'Order list',
+  'Mỗi dòng có số gọi khách, giờ bán, số bánh, tổng tiền, trạng thái và người bán. Phía trên trang ghi số đơn và tổng tiền các đơn không bị hủy.':
+    'Each row shows the pickup number, time of sale, item count, total, status and who sold it. The top of the page shows the order count and the total of all orders that were not cancelled.',
+  'Mở một đơn': 'Open an order',
+  'Bấm vào đơn để thu tiếp phần còn thiếu, tách đơn trả riêng, in lại tem hộp, xem hóa đơn hoặc hủy đơn có ghi lý do. Đơn đã thu tiền khi hủy sẽ hiện số tiền cần hoàn.':
+    'Click an order to collect what is still owed, split the bill, reprint box labels, view the receipt or cancel it with a reason. Cancelling a paid order shows the amount to refund.',
+  'Tải danh sách đơn đang lọc ra file Excel để đối chiếu với sổ quỹ hoặc gửi kế toán.':
+    'Download the filtered order list as an Excel file to check against the cash book or send to your accountant.',
   'Tải báo cáo về máy để gửi kế toán hoặc lưu trữ.': 'Download the report to send to your accountant or keep on file.',
   'Điền thông tin tiệm': 'Fill in bakery details',
   'Tạo danh mục bánh': 'Build your product catalog',

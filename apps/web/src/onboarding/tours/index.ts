@@ -374,6 +374,44 @@ const ingredients: TourDef = {
   ],
 };
 
+const orders: TourDef = {
+  id: 'orders',
+  title: 'Lịch sử đơn',
+  screen: 'Lịch sử đơn',
+  summary: 'Tra lại đơn bán tại quầy theo ngày, hình thức, trạng thái, thanh toán; mở đơn để thu tiếp, hủy, in lại; xuất Excel.',
+  routes: ['/orders'],
+  perms: ['order.create'],
+  steps: [
+    {
+      target: 'orders-filters',
+      route: '/orders',
+      title: 'Lọc đơn bán',
+      body: 'Mặc định là đơn hôm nay. Đổi khoảng ngày, lọc tại quầy hay mang về, đơn đã hủy, đơn chưa thu đủ, hoặc gõ mã đơn, ghi chú để tìm.',
+      side: 'bottom',
+    },
+    {
+      target: 'orders-list',
+      optional: true,
+      title: 'Danh sách đơn',
+      body: 'Mỗi dòng có số gọi khách, giờ bán, số bánh, tổng tiền, trạng thái và người bán. Phía trên trang ghi số đơn và tổng tiền các đơn không bị hủy.',
+      side: 'top',
+    },
+    {
+      target: 'orders-list',
+      optional: true,
+      title: 'Mở một đơn',
+      body: 'Bấm vào đơn để thu tiếp phần còn thiếu, tách đơn trả riêng, in lại tem hộp, xem hóa đơn hoặc hủy đơn có ghi lý do. Đơn đã thu tiền khi hủy sẽ hiện số tiền cần hoàn.',
+      side: 'top',
+    },
+    {
+      target: 'orders-export',
+      title: 'Xuất Excel',
+      body: 'Tải danh sách đơn đang lọc ra file Excel để đối chiếu với sổ quỹ hoặc gửi kế toán.',
+      side: 'left',
+    },
+  ],
+};
+
 const cakes: TourDef = {
   id: 'cakes',
   title: 'Đơn đặt bánh',
@@ -391,6 +429,7 @@ const cakes: TourDef = {
     },
     {
       target: 'cake-list',
+      optional: true,
       title: 'Đơn đặt',
       body: 'Mỗi dòng có giờ nhận, bánh, tiền đã thu và còn lại. Bấm vào đơn để duyệt mẫu, thu cọc, theo dõi sản xuất, giao bánh hoặc hủy.',
       side: 'top',
@@ -495,18 +534,18 @@ const lots: TourDef = {
   ],
 };
 
-export const TOURS: TourDef[] = [welcome, dashboard, shop, menu, ingredients, venue, shift, pos, cakes, cakeForm, production, lots, tableMap, kitchen, serving, reports];
+export const TOURS: TourDef[] = [welcome, dashboard, shop, menu, ingredients, venue, shift, pos, orders, cakes, cakeForm, production, lots, tableMap, kitchen, serving, reports];
 
 /**
  * Hành trình đầy đủ theo thứ tự công việc của tiệm: chuẩn bị (thông tin, danh mục, nguyên liệu, bàn) → mở ca →
- * bán tại quầy → nhận đơn đặt → sản xuất → bánh bán sẵn → phục vụ → báo cáo. Màn người dùng không có quyền
+ * bán tại quầy → tra lịch sử đơn → nhận đơn đặt → sản xuất → bánh bán sẵn → phục vụ → báo cáo. Màn người dùng không có quyền
  * thì tự bỏ qua (vd. giao hàng: Bắt đầu → Đơn đặt bánh).
  */
 export const FULL_JOURNEY: JourneyDef = {
   id: 'journey-full',
   title: 'Hướng dẫn đầy đủ',
   summary: 'Đi lần lượt qua các màn của tiệm, từ chuẩn bị danh mục, nguyên liệu, mở ca tới bán hàng, nhận đơn đặt, sản xuất, bánh bán sẵn và xem báo cáo.',
-  tourIds: ['welcome', 'dashboard', 'shop', 'menu', 'ingredients', 'venue', 'shift', 'pos', 'cakes', 'cake-form', 'production', 'lots', 'table-map', 'kitchen', 'serving', 'reports'],
+  tourIds: ['welcome', 'dashboard', 'shop', 'menu', 'ingredients', 'venue', 'shift', 'pos', 'orders', 'cakes', 'cake-form', 'production', 'lots', 'table-map', 'kitchen', 'serving', 'reports'],
   autoStartRoles: ['owner'],
 };
 export const JOURNEYS: JourneyDef[] = [FULL_JOURNEY];

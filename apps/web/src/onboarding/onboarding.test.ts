@@ -110,8 +110,8 @@ describe('Registry: lọc theo vai trò / quyền / màn', () => {
   const ids = (v: Viewer) => visibleTours(TOURS, v).map((t) => t.id);
 
   it('nhân viên chỉ thấy tour màn mình được dùng', () => {
-    expect(ids(viewer('cashier')).sort()).toEqual(['welcome', 'shift', 'pos', 'cakes', 'cake-form', 'production', 'lots', 'table-map', 'serving'].sort());
-    expect(ids(viewer('waiter')).sort()).toEqual(['welcome', 'pos', 'cakes', 'cake-form', 'production', 'lots', 'table-map', 'serving'].sort());
+    expect(ids(viewer('cashier')).sort()).toEqual(['welcome', 'shift', 'pos', 'orders', 'cakes', 'cake-form', 'production', 'lots', 'table-map', 'serving'].sort());
+    expect(ids(viewer('waiter')).sort()).toEqual(['welcome', 'pos', 'orders', 'cakes', 'cake-form', 'production', 'lots', 'table-map', 'serving'].sort());
     expect(ids(viewer('baker')).sort()).toEqual(['welcome', 'ingredients', 'cakes', 'production', 'lots', 'kitchen', 'serving'].sort());
     expect(ids(viewer('shipper')).sort()).toEqual(['welcome', 'cakes'].sort());
   });
@@ -163,10 +163,10 @@ describe('Hành trình liền mạch qua nhiều màn', () => {
   const tourOf = (id: string) => TOURS.find((x) => x.id === id)!;
 
   it('thứ tự nghiệp vụ tiệm bánh; màn không có quyền bị bỏ qua', () => {
-    expect(ids(viewer('owner'))).toEqual(['welcome', 'dashboard', 'shop', 'menu', 'ingredients', 'venue', 'shift', 'pos', 'cakes', 'cake-form', 'production', 'lots', 'table-map', 'kitchen', 'serving', 'reports']);
-    expect(ids(viewer('manager'))).toEqual(['welcome', 'dashboard', 'menu', 'ingredients', 'venue', 'shift', 'pos', 'cakes', 'cake-form', 'production', 'lots', 'table-map', 'kitchen', 'serving', 'reports']);
-    expect(ids(viewer('cashier'))).toEqual(['welcome', 'shift', 'pos', 'cakes', 'cake-form', 'production', 'lots', 'table-map', 'serving']);
-    expect(ids(viewer('waiter'))).toEqual(['welcome', 'pos', 'cakes', 'cake-form', 'production', 'lots', 'table-map', 'serving']);
+    expect(ids(viewer('owner'))).toEqual(['welcome', 'dashboard', 'shop', 'menu', 'ingredients', 'venue', 'shift', 'pos', 'orders', 'cakes', 'cake-form', 'production', 'lots', 'table-map', 'kitchen', 'serving', 'reports']);
+    expect(ids(viewer('manager'))).toEqual(['welcome', 'dashboard', 'menu', 'ingredients', 'venue', 'shift', 'pos', 'orders', 'cakes', 'cake-form', 'production', 'lots', 'table-map', 'kitchen', 'serving', 'reports']);
+    expect(ids(viewer('cashier'))).toEqual(['welcome', 'shift', 'pos', 'orders', 'cakes', 'cake-form', 'production', 'lots', 'table-map', 'serving']);
+    expect(ids(viewer('waiter'))).toEqual(['welcome', 'pos', 'orders', 'cakes', 'cake-form', 'production', 'lots', 'table-map', 'serving']);
     expect(ids(viewer('baker'))).toEqual(['welcome', 'ingredients', 'cakes', 'production', 'lots', 'kitchen', 'serving']);
     expect(ids(viewer('shipper'))).toEqual(['welcome', 'cakes']);
     expect(journeySegments({ id: 'x', title: '', summary: '', tourIds: ['khong-co', 'pos'] }, TOURS, viewer('cashier')).map((x) => x.id)).toEqual(['pos']);
@@ -185,7 +185,7 @@ describe('Hành trình liền mạch qua nhiều màn', () => {
     const segs = journeySegments(FULL_JOURNEY, TOURS, viewer('owner'));
     expect(segmentForRoute(segs, '/guide')).toBe(0);
     expect(segmentForRoute(segs, '/menu')).toBe(3);
-    expect(segmentForRoute(segs, '/kitchen')).toBe(13);
+    expect(segmentForRoute(segs, '/kitchen')).toBe(14);
     expect(segmentForRoute(segs, '/audit')).toBe(-1);
     const baker = journeySegments(FULL_JOURNEY, TOURS, viewer('baker'));
     expect(segmentForRoute(baker, '/serving')).toBe(6);

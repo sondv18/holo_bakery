@@ -35,13 +35,13 @@ export default function Orders() {
         title={t('Lịch sử đơn')}
         subtitle={q.data ? t('{n} đơn · {v}', { n: list.length, v: fmtVnd(sum) }) : ''}
         actions={
-          <Button size="sm" variant="outline" onClick={() => download(`/orders/export?${qs}`, 'don-hang.xlsx').catch((e) => toast(errMsg(e), 'error'))}>
+          <Button size="sm" variant="outline" data-tour="orders-export" onClick={() => download(`/orders/export?${qs}`, 'don-hang.xlsx').catch((e) => toast(errMsg(e), 'error'))}>
             <Download size={16} /> {t('Xuất Excel')}
           </Button>
         }
       />
       <Card>
-        <div className="grid gap-2 sm:grid-cols-3 lg:grid-cols-6">
+        <div className="grid gap-2 sm:grid-cols-3 lg:grid-cols-6" data-tour="orders-filters">
           <Field label={t('Từ ngày')}>
             <Input type="date" value={f.from} onChange={(e) => setF({ ...f, from: e.target.value })} />
           </Field>
@@ -62,7 +62,7 @@ export default function Orders() {
         <Empty title={t('Không có đơn')} />
       ) : (
         <Card className="overflow-x-auto p-0">
-          <table className="w-full text-sm">
+          <table className="w-full text-sm" data-tour="orders-list">
             <thead className="bg-slate-50 text-left text-slate-500">
               <tr>
                 <th className="px-3 py-2 font-medium">{t('Mã')}</th>
