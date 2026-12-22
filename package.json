@@ -1,0 +1,37 @@
+{
+  "name": "holo-bakery",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "HOLO Bakery - quản lý tiệm bánh: bán tại quầy, nhận đơn đặt bánh (size, vị, chữ, ảnh mẫu, cọc, duyệt mẫu), sản xuất theo lệnh (nướng, trang trí, kiểm tra, đóng gói, giao), nguyên liệu và định mức, bánh bán sẵn theo lô và hạn dùng, đối soát ca, báo cáo sản lượng, giá vốn và lãi. Chạy một máy (Windows) hoặc máy chủ VPS.",
+  "license": "GPL-3.0-or-later",
+  "packageManager": "pnpm@10.34.10",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter ./apps/* dev",
+    "build": "pnpm --filter @bakery/web build && pnpm --filter @bakery/server build",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "package": "node scripts/package.mjs",
+    "licenses": "node scripts/check-licenses.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "eslint": "^9.39.0",
+    "eslint-plugin-react-hooks": "^7.0.0",
+    "globals": "^16.5.0",
+    "playwright-core": "^1.66.1",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.46.0",
+    "vitest": "^4.0.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  }
+}

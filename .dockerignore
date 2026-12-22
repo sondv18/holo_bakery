@@ -1,0 +1,15 @@
+**/node_modules
+**/dist
+.git
+.github
+.tools
+.devdata
+release
+data
+deploy
+docs
+!docs/HUONG-DAN-NHANH.txt
+tests
+*.db
+*.log
+.env

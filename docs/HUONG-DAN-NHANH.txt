@@ -1,0 +1,52 @@
+HOLO Bakery - HƯỚNG DẪN NHANH (bản chạy trên máy Windows)
+==========================================================
+
+1. KHỞI ĐỘNG
+   - Bấm biểu tượng "HOLO Bakery" trên màn hình. Cửa sổ ứng dụng tự mở.
+   - Biểu tượng nhỏ ở khay hệ thống (góc phải thanh tác vụ): bấm đúp để mở lại
+     cửa sổ; chuột phải để Sao lưu ngay / Mở thư mục dữ liệu / Thoát.
+   - Muốn dùng Chrome: chuột phải biểu tượng khay > Mở bằng trình duyệt (hoặc
+     Sao chép địa chỉ rồi dán vào trình duyệt). Chỉ mở được trên chính máy này;
+     điện thoại, máy tính bảng trong tiệm cùng dùng thì bật truy cập qua Wi-Fi
+     (mạng LAN), hoặc cài bản máy chủ (VPS), xem docs/04-cai-dat-vps.md.
+   - Lần đầu: tạo tài khoản chủ tiệm, đánh dấu ô đồng ý điều khoản.
+
+2. BẮT ĐẦU
+   - Cài đặt > Tiệm: tên tiệm, địa chỉ, số điện thoại, tài khoản ngân hàng
+     (để hiện mã VietQR), hình thức phục vụ, % cọc đơn đặt bánh, có bắt buộc
+     duyệt mẫu / đủ cọc trước khi làm không.
+   - Muốn thử nhanh: Cài đặt > Tiệm > Nạp danh mục & bàn mẫu (khi danh mục trống).
+   - Nhân viên: tạo tài khoản cho quản lý, thu ngân, bán hàng, thợ bánh, giao hàng.
+   - Danh mục bánh: sản phẩm có size, nhóm tùy chọn (vị kem, cốt bánh...); khối
+     Tiệm bánh: bán sẵn theo lô + số giờ bảo quản, nhận đặt trước + số giờ đặt
+     trước tối thiểu, có trang trí, thành phần dễ gây dị ứng.
+   - Nguyên liệu: khai báo nguyên liệu, nhập kho có giá; tab Định mức: lượng
+     nguyên liệu cho 1 sản phẩm (chung hoặc riêng từng size).
+
+3. VẬN HÀNH
+   - Ca & đối soát: mở ca với tiền đầu ca.
+   - Bán tại quầy: chọn bánh / đồ uống > Thu tiền. Bánh bán sẵn trừ lô hạn gần
+     trước; lô quá hạn không bán được.
+   - Đơn đặt bánh > Tạo đơn: khách, giờ nhận, giao tận nơi hay khách lấy, dị ứng;
+     từng bánh: size, vị, chữ trên bánh, mô tả mẫu, ảnh mẫu; thu cọc. Khách
+     duyệt mẫu > Duyệt mẫu. Đủ điều kiện thì tự có lệnh sản xuất.
+   - Sản xuất: bấm lệnh > Bắt đầu nướng (tự xuất nguyên liệu theo định mức) >
+     Trang trí > Kiểm tra (Đạt / Không đạt - làm lại) > Đóng gói > Xong.
+     Tab Kế hoạch: nguyên liệu cần cho ngày, báo thiếu. Mẻ bán sẵn: + Mẻ bán sẵn.
+   - Bánh xong: Đơn đặt bánh > Giao bánh (thu nốt tiền). Bánh bán sẵn xong thành lô.
+   - Bánh bán sẵn: hủy bánh hỏng / quá hạn (ghi lý do), xem tồn cuối ngày.
+   - QR / chuyển khoản: chỉ tính đã trả khi bấm Tiền đã về.
+   - Hết ca: Ca & đối soát > nhập tiền đếm thực tế > Đóng ca (gồm cả tiền cọc,
+     tiền giao bánh, tiền hoàn của đơn đặt bánh).
+   - Báo cáo > Tiệm bánh: sản lượng, giá vốn, lãi, hao hụt, đơn trễ; xuất Excel.
+
+4. DỮ LIỆU & SAO LƯU
+   - Dữ liệu nằm ở %LOCALAPPDATA%\BakeryHoloAI\data (bản portable: thư mục
+     data cạnh BakeryHoloAI.exe).
+   - Tự sao lưu mỗi ngày và mỗi lần thoát, vào thư mục data\backups.
+   - Khi chuyển sang máy khác: chép nguyên thư mục data (gồm cả file secret.key).
+
+5. GỠ CÀI ĐẶT
+   - Bộ cài hỏi có xóa dữ liệu không. Chọn Không nếu sẽ cài lại.
+
+Mã nguồn và giấy phép: GPL-3.0-or-later, xem LICENSE.txt và README.
