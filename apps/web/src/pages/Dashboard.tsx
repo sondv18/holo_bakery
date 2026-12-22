@@ -28,7 +28,7 @@ export default function Dashboard() {
         <Loading />
       ) : (
         <>
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" data-tour="dash-stats">
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4" data-tour="dash-stats">
             <Stat label={t('Doanh thu hôm nay')} value={fmtVnd(d.revenueToday)} tone="text-emerald-600" />
             <Stat label={t('Đơn quầy · trung bình')} value={`${fmtNum(d.ordersToday)} · ${fmtVnd(d.avgOrder)}`} />
             <Stat label={t('Bánh đặt giao hôm nay · trễ')} value={b ? `${fmtNum(b.pickupsToday)} · ${fmtNum(b.pickupsLate)}` : '…'} tone={b?.pickupsLate ? 'text-red-600' : undefined} />
@@ -125,7 +125,7 @@ function Stat({ label, value, tone }: { label: string; value: string; tone?: str
   return (
     <Card>
       <div className="text-sm text-slate-500">{label}</div>
-      <div className={`mt-1 text-2xl font-bold ${tone ?? 'text-slate-900'}`}>{value}</div>
+      <div className={`mt-1 text-lg font-bold sm:text-2xl ${tone ?? 'text-slate-900'}`}>{value}</div>
     </Card>
   );
 }
