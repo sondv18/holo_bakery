@@ -133,7 +133,7 @@ function insertPayment(ctx: AppContext, actor: Actor, invoiceId: string, p: { me
   const due = inv.total - n.paid - n.pending;
   if (due <= 0) throw conflict('NOTHING_DUE', 'Hóa đơn đã thu đủ (hoặc đang chờ xác nhận chuyển khoản)');
   // Tiền mặt đưa dư → phần dư là tiền thừa trả khách; hình thức khác không được thu vượt.
-  if (p.method !== 'cash' && p.amount > due) throw badRequest(`Số tiền vượt quá số còn phải thu (${due}đ)`);
+  if (p.method !== 'cash' && p.amount > due) throw badRequest(`Số tiền vượt quá số còn phải thu (${due.toLocaleString('vi-VN')}đ)`);
   const applied = Math.min(p.amount, due);
   const now = ctx.now();
   ctx.db.run(
@@ -316,7 +316,7 @@ export function refund(ctx: AppContext, actor: Actor, invoiceId: string, i: z.in
     const n = invoiceNet(ctx, invoiceId);
     const max = n.paid - n.refunded;
     if (max <= 0) throw conflict('NOTHING_TO_REFUND', 'Hóa đơn không còn tiền để hoàn');
-    if (i.amount > max) throw badRequest(`Chỉ hoàn được tối đa ${max}đ`);
+    if (i.amount > max) throw badRequest(`Chỉ hoàn được tối đa ${max.toLocaleString('vi-VN')}đ`);
     ctx.db.run('INSERT INTO refunds(id, invoice_id, amount, method, reason, client_key, created_by, created_at) VALUES (?,?,?,?,?,?,?,?)', uuidv7(), invoiceId, i.amount, i.method, i.reason, i.clientKey, actor.userId, ctx.now());
     for (const r of ctx.db.all<Row>('SELECT order_id FROM invoice_orders WHERE invoice_id = ?', invoiceId)) refreshOrder(ctx, r.order_id);
     ctx.audit(actor, 'invoice.refund', 'invoice', invoiceId, { amount: i.amount, method: i.method, reason: i.reason });

@@ -154,7 +154,10 @@ function IngredientForm({ ing, onClose }: { ing: IngredientDto | null; onClose: 
           <Input inputMode="decimal" value={f.min} onChange={(e) => setF({ ...f, min: e.target.value })} />
         </Field>
         <div className="sm:col-span-2">
-          <Switch checked={f.active} onChange={(v) => setF({ ...f, active: v })} label={t('Đang dùng')} />
+          <label className="flex items-center gap-2 text-sm">
+            <Switch checked={f.active} onChange={(v) => setF({ ...f, active: v })} label={t('Đang dùng')} />
+            <span>{t('Đang dùng')}</span>
+          </label>
         </div>
       </div>
     </Modal>
