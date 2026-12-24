@@ -194,3 +194,10 @@ body {
     }
   }
 }
+
+/* Điện thoại: bảng không tiêu đề nhưng từ 6 cột trở lên cũng giữ bề rộng ô và cuộn ngang. */
+@media screen and (max-width: 640px) {
+  table.w-full:not(:has(> thead)) tr:has(> td:nth-child(6)) > td:not(:has(> button:only-child)):not(:empty) {
+    min-width: 5rem;
+  }
+}
