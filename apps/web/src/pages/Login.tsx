@@ -6,10 +6,11 @@ import { api, errMsg, setCsrf } from '../lib/api.ts';
 import { t } from '../lib/i18n.ts';
 import { Button, Field, Input } from '../components/ui.tsx';
 import { LangSwitch } from '../components/LangSwitch.tsx';
+import { ForgotPassword } from '../components/ForgotPassword.tsx';
 
 export function AuthShell({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="relative flex min-h-full items-center justify-center bg-gradient-to-br from-menu-950 via-menu-900 to-menu-700 p-4">
+    <div className="relative flex min-h-full items-center justify-center bg-gradient-to-br from-menu-950 via-menu-900 to-menu-700 p-4 max-sm:pt-16">
       <div className="absolute right-3 top-3 z-10">
         <LangSwitch dark />
       </div>
@@ -61,6 +62,7 @@ export function LoginPage({ onLogin }: { onLogin: () => void }) {
         <Button type="submit" className="w-full" loading={busy}>
           {t('Đăng nhập')}
         </Button>
+        <ForgotPassword />
       </form>
     </AuthShell>
   );

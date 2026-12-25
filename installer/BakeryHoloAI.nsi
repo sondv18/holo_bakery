@@ -1,6 +1,6 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
 ; Bộ cài HOLO Bakery - cài theo người dùng (không cần quyền Administrator)
-; Build: makensis /DVERSION=0.1.4 /DSRCDIR=..\release\BakeryHoloAI /DOUTFILE=..\release\BakeryHoloAI-0.1.4-Setup.exe BakeryHoloAI.nsi
+; Build: makensis /DVERSION=0.1.5 /DSRCDIR=..\release\BakeryHoloAI /DOUTFILE=..\release\BakeryHoloAI-0.1.5-Setup.exe BakeryHoloAI.nsi
 Unicode true
 ManifestDPIAware true
 RequestExecutionLevel user
