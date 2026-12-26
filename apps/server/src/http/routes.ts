@@ -64,6 +64,7 @@ import * as billing from '../app/billing.ts';
 import * as reports from '../app/reports.ts';
 import * as ordersExcel from '../app/ordersExcel.ts';
 import { checkForUpdate } from '../app/updateCheck.ts';
+import { EXIT_INSTALL_UPDATE, prepareInstall, startUpdate, updateState } from '../app/selfUpdate.ts';
 import { SESSION_COOKIE, reqLang } from './app.ts';
 import { backupOptions, createBackup, listBackups } from '../core/backup.ts';
 import { requirePerm } from '../app/perm.ts';
@@ -80,6 +81,22 @@ const xlsx = (reply: FastifyReply, name: string, buf: Buffer) =>
     .send(buf);
 
 export async function registerRoutes(app: FastifyInstance, ctx: AppContext): Promise<void> {
+  /** Đóng máy chủ sau khi trả lời xong; launcher đọc mã thoát để biết việc tiếp theo. */
+  const exitSoon = (code: number) => {
+    if (ctx.opts.exit) return ctx.opts.exit(code);
+    setTimeout(() => {
+      app.close().finally(() => {
+        ctx.db.close();
+        process.exit(code);
+      });
+    }, 100);
+  };
+  /** Máy khác trong mạng LAN không được đóng phần mềm và mở bộ cài trên máy này. */
+  const onThisPc = (req: FastifyRequest) => ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(req.ip);
+  const ownerHere = (req: FastifyRequest) => {
+    if (actorOf(req).role !== 'owner') throw forbidden();
+    if (!onThisPc(req)) throw forbidden('Chỉ cập nhật được trên chính máy cài phần mềm');
+  };
   const P = '/api/v1';
 
   // ---------- hệ thống / xác thực
@@ -109,18 +126,30 @@ export async function registerRoutes(app: FastifyInstance, ctx: AppContext): Pro
       }
     }
     reply.send({ ok: true });
-    setTimeout(() => {
-      app.close().finally(() => {
-        ctx.db.close();
-        process.exit(0);
-      });
-    }, 100);
+    exitSoon(0);
     return reply;
   });
   // Có bản phát hành mới hơn không (chỉ báo, không tự tải).
+  // Cập nhật ngay (bản cài Windows): tải, sao lưu, rồi thoát để launcher mở bộ cài
+  app.post(`${P}/system/update/start`, async (req) => {
+    ownerHere(req);
+    return startUpdate(ctx);
+  });
+  app.get(`${P}/system/update/status`, async (req) => {
+    ownerHere(req);
+    return updateState(ctx);
+  });
+  app.post(`${P}/system/update/install`, async (req, reply) => {
+    ownerHere(req);
+    const r = await prepareInstall(ctx, actorOf(req));
+    reply.send({ ok: true, ...r });
+    exitSoon(EXIT_INSTALL_UPDATE);
+    return reply;
+  });
   app.get(`${P}/system/update-check`, async (req) => {
     actorOf(req);
-    return checkForUpdate(ctx);
+    const u = await checkForUpdate(ctx);
+    return onThisPc(req) ? u : { ...u, canInstall: false };
   });
   // Mở trang hiện tại trong trình duyệt mặc định (chỉ bản chạy trên máy, chỉ từ chính máy đó).
   app.post(`${P}/system/open-browser`, async (req) => {

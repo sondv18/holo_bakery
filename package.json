@@ -1,6 +1,6 @@
 {
   "name": "holo-bakery",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "private": true,
   "type": "module",
   "description": "HOLO Bakery - quản lý tiệm bánh: bán tại quầy, nhận đơn đặt bánh (size, vị, chữ, ảnh mẫu, cọc, duyệt mẫu), sản xuất theo lệnh (nướng, trang trí, kiểm tra, đóng gói, giao), nguyên liệu và định mức, bánh bán sẵn theo lô và hạn dùng, đối soát ca, báo cáo sản lượng, giá vốn và lãi. Chạy một máy (Windows) hoặc máy chủ VPS.",
